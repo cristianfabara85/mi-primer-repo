@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hola-mundo-python
+  namespace: vm-alumno-14
+spec:
+  replicas: 10
+  selector:
+    matchLabels:
+      app: hola-mundo-python
+  template:
+    metadata:
+      labels:
+        app: hola-mundo-python
+    spec:
+      containers:
+      - name: hola-mundo-python
+        image: cristianfabara/hola-mundo-python:47005538163
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8000
