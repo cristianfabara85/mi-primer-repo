@@ -16,20 +16,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Log in to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: cristianfabara
-          password: As1dr1la_0102
-
+      - name: Docker Login
+        run: docker login -u cristianfabara -p ${{ secrets.DOCKERHUB_PAT }}
       - name: Build Docker image
-        run: |
-          docker build \
-            -t cristianfabara/hola-mundo-python:${{ github.sha }} \
-            -t cristianfabara/hola-mundo-python:latest \
-            .
-
+        run: docker build -t cristianfabara/hola-mundo-python:${{ github.run_id }} .
       - name: Push Docker image
-        run: |
-          docker push cristianfabara/hola-mundo-python:${{ github.sha }}
-          docker push cristianfabara/hola-mundo-python:latest
+        run: docker push cristianfabara/hola-mundo-python:${{ github.run_id }}
