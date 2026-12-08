@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: hola-mundo-python
-          image: cristianfabara/hola-mundo-python:47970315294
+          image: cristianfabara/hola-mundo-python:47971582977
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
