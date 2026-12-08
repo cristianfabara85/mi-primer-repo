@@ -38,3 +38,6 @@ spec:
             timeoutSeconds: 5
             failureThreshold: 3
             successThreshold: 1
+          envFrom:
+            - configMapRef:
+                name: hola-mundo-python-config
