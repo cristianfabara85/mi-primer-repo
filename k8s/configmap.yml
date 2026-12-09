@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: hola-mundo-python-config
-  namespace: vm-alumno-14
+  namespace: cristianfabara-dev
 data:
   APP_NAME: "hola-mundo-python"
   APP_VERSION: "1.0.0"

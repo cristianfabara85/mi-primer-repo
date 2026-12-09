@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: hola-mundo-python
-  namespace: vm-alumno-14
+  namespace: cristianfabara-dev
 spec:
   replicas: 5
   selector:
