@@ -49,19 +49,19 @@ jobs:
 
       - name: Deploy YAML files
         run: |
-          oc apply -f k8s/deployments.yml -n cristianfabara-dev
-          oc apply -f k8s/service.yaml -n cristianfabara-dev
-          oc apply -f k8s/hpa.yml -n cristianfabara-dev
-          oc apply -f k8s/configmap.yml -n cristianfabara-dev
+          oc apply -f k8s/deployments.yml -n ${{ secrets.OPENSHIFT_NAMESPACE }}
+          oc apply -f k8s/service.yaml -n ${{ secrets.OPENSHIFT_NAMESPACE }}
+          oc apply -f k8s/hpa.yml -n ${{ secrets.OPENSHIFT_NAMESPACE }}
+          oc apply -f k8s/configmap.yml -n ${{ secrets.OPENSHIFT_NAMESPACE }}
 
       - name: Update Deployment Image
         run: |
           oc set image deployment/hola-mundo-python \
             hola-mundo-python=cristianfabara/hola-mundo-python:${{ github.run_id }} \
-            -n cristianfabara-dev
+            -n ${{ secrets.OPENSHIFT_NAMESPACE }}
 
       - name: Verify Deployment
         run: |
           oc rollout status deployment/hola-mundo-python \
-            -n cristianfabara-dev \
+            -n ${{ secrets.OPENSHIFT_NAMESPACE }} \
             --timeout=180s

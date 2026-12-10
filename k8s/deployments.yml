@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: hola-mundo-python
-  namespace: cristianfabara-dev
+  namespace: ${{ secrets.OPENSHIFT_NAMESPACE }}
 spec:
   replicas: 5
   selector:
