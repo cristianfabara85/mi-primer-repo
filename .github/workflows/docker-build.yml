@@ -49,18 +49,18 @@ jobs:
 
       - name: Deploy YAML files
         run: |
-          oc apply -f k8s/deployments.yml -n vm-alumno-14
-          oc apply -f k8s/service.yaml -n vm-alumno-14
-          oc apply -f k8s/hpa.yml -n vm-alumno-14
+          oc apply -f k8s/deployments.yml -n cristianfabara-dev
+          oc apply -f k8s/service.yaml -n cristianfabara-dev
+          oc apply -f k8s/hpa.yml -n cristianfabara-dev
 
       - name: Update Deployment Image
         run: |
           oc set image deployment/hola-mundo-python \
             hola-mundo-python=cristianfabara/hola-mundo-python:${{ github.run_id }} \
-            -n vm-alumno-14
+            -n cristianfabara-dev
 
       - name: Verify Deployment
         run: |
           oc rollout status deployment/hola-mundo-python \
-            -n vm-alumno-14 \
+            -n cristianfabara-dev \
             --timeout=180s
