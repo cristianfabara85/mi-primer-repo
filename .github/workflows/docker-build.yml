@@ -48,20 +48,16 @@ jobs:
             --token="$OPENSHIFT_TOKEN"
 
       - name: Deploy YAML files
+        env:
+          IMAGE_TAG: ${{ github.run_id }}
         run: |
-          oc apply -f k8s/deployments.yml -n ${{ secrets.OPENSHIFT_NAMESPACE }}
-          oc apply -f k8s/service.yaml -n ${{ secrets.OPENSHIFT_NAMESPACE }}
-          oc apply -f k8s/hpa.yml -n ${{ secrets.OPENSHIFT_NAMESPACE }}
-          oc apply -f k8s/configmap.yml -n ${{ secrets.OPENSHIFT_NAMESPACE }}
-
-      - name: Update Deployment Image
-        run: |
-          oc set image deployment/hola-mundo-python \
-            hola-mundo-python=cristianfabara/hola-mundo-python:${{ github.run_id }} \
-            -n ${{ secrets.OPENSHIFT_NAMESPACE }}
+          sed "s/__IMAGE_TAG__/${IMAGE_TAG}/g" k8s/deployments.yml | oc apply -f - -n cristianfabara-dev
+          oc apply -f k8s/service.yaml -n cristianfabara-dev
+          oc apply -f k8s/hpa.yml -n cristianfabara-dev
+          oc apply -f k8s/configmap.yml -n cristianfabara-dev
 
       - name: Verify Deployment
         run: |
           oc rollout status deployment/hola-mundo-python \
-            -n ${{ secrets.OPENSHIFT_NAMESPACE }} \
+            -n cristianfabara-dev \
             --timeout=180s

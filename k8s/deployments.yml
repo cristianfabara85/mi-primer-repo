@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: hola-mundo-python
-  namespace: ${{ secrets.OPENSHIFT_NAMESPACE }}
+  namespace: cristianfabara-dev
 spec:
   replicas: 5
   selector:
@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: hola-mundo-python
-          image: cristianfabara/hola-mundo-python:47974416346
+          image: cristianfabara/hola-mundo-python:__IMAGE_TAG__
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
