@@ -52,6 +52,7 @@ jobs:
           oc apply -f k8s/deployments.yml -n cristianfabara-dev
           oc apply -f k8s/service.yaml -n cristianfabara-dev
           oc apply -f k8s/hpa.yml -n cristianfabara-dev
+          oc apply -f k8s/configmap.yml -n cristianfabara-dev
 
       - name: Update Deployment Image
         run: |
