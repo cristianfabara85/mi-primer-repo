@@ -22,3 +22,39 @@ jobs:
         run: docker build -t cristianfabara/hola-mundo-python:${{ github.run_id }} .
       - name: Push Docker image
         run: docker push cristianfabara/hola-mundo-python:${{ github.run_id }}
+       # INSTALAR OPENSHIFT CLI
+      - name: Install OpenShift CLI
+        run: |
+          curl -fsSL https://mirror.openshift.com/pub/openshift-v4/clients/ocp/stable/openshift-client-linux.tar.gz -o oc.tar.gz
+          tar -xzf oc.tar.gz oc
+          sudo mv oc /usr/local/bin/oc
+
+      # CONECTARSE A OPENSHIFT
+      - name: Login OpenShift
+        env:
+          OPENSHIFT_SERVER: ${{ secrets.OPENSHIFT_SERVER }}
+          OPENSHIFT_TOKEN: ${{ secrets.OPENSHIFT_TOKEN }}
+        run: |
+          oc login "$OPENSHIFT_SERVER" \
+            --token="$OPENSHIFT_TOKEN"
+
+      # DESPLEGAR ARCHIVOS YAML
+      - name: Deploy YAML files
+        run: |
+          oc apply -f k8s/deployments.yml -n vm-alumno-14
+          oc apply -f k8s/service.yaml -n vm-alumno-14
+          oc apply -f k8s/hpa.yml -n vm-alumno-14
+
+      # ACTUALIZAR IMAGEN
+      - name: Update Deployment Image
+        run: |
+          oc set image deployment/hola-mundo-python \
+            hola-mundo-python=cristianfabara/hola-mundo-python:${{ github.run_id }} \
+            -n vm-alumno-14
+
+      # VERIFICAR DESPLIEGUE
+      - name: Verify Deployment
+        run: |
+          oc rollout status deployment/hola-mundo-python \
+            -n vm-alumno-14 \
+            --timeout=180s
