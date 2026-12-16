@@ -4,6 +4,7 @@ metadata:
   name: hola-mundo-python
   namespace: cristianfabara-dev
 spec:
+  serviceAccountName: hola-mundo-python
   replicas: 5
   selector:
     matchLabels:
